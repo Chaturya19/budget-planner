@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexora - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <a href="index.html" class="btn btn-secondary small back-btn" onclick="if(history.length>1){history.back(); return false;}"><i class="fas fa-arrow-left"></i> Back</a>
+                <div class="brand">
+                    <img src="logo.svg" alt="Nexora" class="logo" />
+                    <div class="brand-text">
+                        <h1>Nexora</h1>
+                        <p>Smart budgeting for life and events</p>
+                    </div>
+                </div>
+                <nav class="nav-tabs" id="appNav">
+                    <a class="nav-tab active" href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                    <a class="nav-tab" href="personal.html"><i class="fas fa-user"></i> Personal</a>
+                    <a class="nav-tab" href="events.html"><i class="fas fa-calendar-star"></i> Events</a>
+                    <a class="nav-tab" href="reports.html"><i class="fas fa-chart-pie"></i> Reports</a>
+                </nav>
+                <div class="header-actions">
+                    <button id="logoutBtnTop" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                    <div class="profile-menu">
+                        <button id="profileTrigger" class="profile-trigger" aria-label="Open profile menu"><img id="profileThumb" class="profile-thumb" src="" alt="Profile"></button>
+                        <div id="profileDropdown" class="profile-dropdown">
+                        <div class="profile-card">
+                            <div class="name" id="ddProfileName">User</div>
+                            <div class="email" id="ddProfileEmail">user@example.com</div>
+                        </div>
+                        <div class="profile-actions">
+                            <a id="openProfile" href="#"><i class="fas fa-id-badge"></i> Profile</a>
+                            <a id="openSettings" href="#"><i class="fas fa-cog"></i> Settings</a>
+                            <button id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="dashboard-grid">
+                <div class="card summary-card">
+                    <h3><i class="fas fa-chart-line"></i> Financial Overview</h3>
+                    <div class="summary-stats">
+                        <div class="stat">
+                            <span class="stat-label">Total Income</span>
+                            <span class="stat-value income" id="totalIncome">₹0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Total Expenses</span>
+                            <span class="stat-value expense" id="totalExpenses">₹0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Savings</span>
+                            <span class="stat-value savings" id="totalSavings">₹0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Balance</span>
+                            <span class="stat-value balance" id="balance">₹0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" id="quickActionsCard">
+                    <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                        <button class="btn btn-secondary" data-action="add-income"><i class="fas fa-plus-circle"></i> Add Income</button>
+                        <button class="btn btn-secondary" data-action="add-expense"><i class="fas fa-minus-circle"></i> Add Expense</button>
+                        <button class="btn btn-secondary" data-action="add-goal"><i class="fas fa-piggy-bank"></i> New Goal</button>
+                        <button class="btn btn-secondary" data-action="new-event"><i class="fas fa-calendar-plus"></i> New Event</button>
+                    </div>
+                </div>
+
+                <div class="card" id="budgetHealthCard">
+                    <h3><i class="fas fa-heartbeat"></i> Budget Health</h3>
+                    <div id="budgetHealthScore" style="font-size:2rem; font-weight:800; color:#2d3748;">—</div>
+                    <div class="goal-progress" style="margin-top:10px;"><div id="budgetHealthBar" class="goal-progress-bar" style="width: 0%"></div></div>
+                    <div id="budgetHealthLabel" style="margin-top:6px; color:#718096;">Calculating…</div>
+                </div>
+
+                <div class="card" style="padding:16px;">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Alerts</h3>
+                    <div id="alertsContainer" class="alerts-container" style="max-height:none;">
+                        <p class="no-alerts">No alerts at this time</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fas fa-calendar-check"></i> Recent Transactions</h3>
+                    <div id="recentTransactions" class="transactions-list">
+                        <p class="no-data">No transactions yet</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <!-- Profile Modal -->
+    <div id="profileSheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+        <div class="sheet-panel">
+            <div class="sheet-header">
+                <div id="profileTitle" class="sheet-title">Profile</div>
+                <button class="sheet-close" data-close="profileSheet">×</button>
+            </div>
+            <div class="sheet-body">
+                <div class="form-row">
+                    <label>Avatar</label>
+                    <div class="avatar-upload">
+                        <img id="pfAvatarPreview" class="avatar-preview" src="" alt="Avatar preview">
+                        <input id="pfAvatar" type="file" accept="image/*">
+                    </div>
+                </div>
+                <div class="form-row"><label for="pfName">Full Name</label><input id="pfName" type="text"></div>
+                <div class="form-row"><label for="pfEmail">Email</label><input id="pfEmail" type="email"></div>
+                <div class="form-row"><label for="pfPhone">Phone</label><input id="pfPhone" type="tel" placeholder="e.g., +91 98765 43210"></div>
+                <div class="form-row"><label for="pfAddress">Address</label><input id="pfAddress" type="text" placeholder="Street, City, State"></div>
+            </div>
+            <div class="sheet-actions">
+                <button class="btn btn-secondary" data-close="profileSheet">Cancel</button>
+                <button id="saveProfile" class="btn btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsSheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+        <div class="sheet-panel">
+            <div class="sheet-header">
+                <div id="settingsTitle" class="sheet-title">Settings</div>
+                <button class="sheet-close" data-close="settingsSheet">×</button>
+            </div>
+            <div class="sheet-body">
+                <div class="form-row"><label for="stCurrency">Currency</label>
+                    <select id="stCurrency">
+                        <option value="INR">INR (₹)</option>
+                        <option value="USD">USD ($)</option>
+                        <option value="EUR">EUR (€)</option>
+                    </select>
+                </div>
+                <div class="form-row"><label for="stTheme">Theme</label>
+                    <select id="stTheme">
+                        <option value="system">System</option>
+                        <option value="light">Light</option>
+                        <option value="dark">Dark</option>
+                    </select>
+                </div>
+                <div class="form-row"><label for="stCurrentPass">Current Password</label><input id="stCurrentPass" type="password" placeholder="Current password"></div>
+                <div class="form-row"><label for="stNewPass">New Password</label><input id="stNewPass" type="password" placeholder="New password (min 8 chars)"></div>
+                <div class="form-row"><label for="stNewPass2">Confirm New Password</label><input id="stNewPass2" type="password" placeholder="Re-enter new password"></div>
+            </div>
+            <div class="sheet-actions">
+                <button class="btn btn-secondary" data-close="settingsSheet">Cancel</button>
+                <button id="saveSettings" class="btn btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
+
+
+

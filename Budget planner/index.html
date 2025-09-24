@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexora</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        (function(){
+            try {
+                const saved = localStorage.getItem('budgetPlannerData');
+                if (saved) {
+                    const data = JSON.parse(saved);
+                    if (data && data.session && data.session.userId) {
+                        window.location.replace('dashboard.html');
+                    }
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <style>
+        .splash { display:flex; align-items:center; justify-content:center; min-height:100vh; padding:20px; }
+        .splash-card { background: rgba(255,255,255,0.95); border-radius:24px; box-shadow:0 30px 60px rgba(0,0,0,0.2); padding:40px; max-width:680px; width:100%; text-align:center; }
+        .splash-logo { width:84px; height:84px; margin-bottom:14px; }
+        .splash-title { font-size:2.2rem; color:#4a5568; font-weight:800; }
+        .splash-sub { color:#718096; margin-top:6px; }
+        .splash-actions { display:flex; gap:12px; justify-content:center; margin-top:24px; flex-wrap:wrap; }
+    </style>
+    <script>
+        function goToLogin(){ window.location.href = 'login.html'; }
+        function goToSignup(){ window.location.href = 'signup.html'; }
+    </script>
+    <noscript>
+        <style>.splash-actions{display:none}</style>
+    </noscript>
+    <meta name="description" content="BudgetVerse - Personal finance and event budgeting made simple">
+</head>
+<body>
+    <div class="splash">
+        <div class="splash-card">
+            <img src="logo.svg" alt="Nexora" class="splash-logo" />
+            <div class="brand-text">
+                <div class="splash-title">Nexora</div>
+                <p class="splash-sub">Smart budgeting for life and events</p>
+            </div>
+            <div class="splash-actions">
+                <button class="btn btn-secondary" onclick="goToLogin()"><i class="fas fa-sign-in-alt"></i> Log in</button>
+                <button class="btn btn-primary" onclick="goToSignup()"><i class="fas fa-user-plus"></i> Sign up</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

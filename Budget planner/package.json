@@ -1,0 +1,17 @@
+{
+  "name": "budget-planner",
+  "version": "1.0.0",
+  "description": "A comprehensive web-based budget planner that helps users manage both personal finances and event-based budgeting. Built with vanilla HTML, CSS, and JavaScript, featuring modern UI design and interactive charts.",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "live-server --port=5173 --open=./index.html"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}
